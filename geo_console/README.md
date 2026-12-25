@@ -1,6 +1,8 @@
-# Geo Console — QGIS için hızlı arama
+# Geo Console — Kullanım ve teknik notlar
 
-FX Console'un kısayolla açılan arama fikrinden esinlenilmiş bağımsız bir QGIS eklentisi. Video Copilot ile bağlantısı yoktur. Sürüm **0.3.0**.
+Geo Console, QGIS araçlarını, komutlarını ve katmanlarını tek bir klavye odaklı arama paletinde birleştiren bağımsız bir QGIS eklentisidir. Sürüm **0.3.0**.
+
+[Tanıtım ve proje ana sayfası](../README.md)
 
 ## Kullanım
 
@@ -38,9 +40,9 @@ QGIS **Ayarlar → Kısayolları yapılandır** bölümünde **Geo Console** ara
 
 ## Kurulum / kaldırma
 
-**Kurulacak dosya: `Geo-Console-0.3.0.zip`.** ZIP'i açmadan QGIS **Eklentiler → Eklentileri Yönet ve Yükle → ZIP'ten yükle** bölümünden seç; ardından Geo Console'u etkinleştir. Hediye paketi kullanıyorsan önce dış paketi açıp içindeki bu kurulum ZIP'ini seç.
+Kaynak depodan kurulum için `geo_console` klasörünü, ZIP arşivinin kökünde bu klasör olacak şekilde sıkıştır. ZIP'i açmadan QGIS **Eklentiler → Eklentileri Yönet ve Yükle → ZIP'ten yükle** bölümünden seç; ardından Geo Console'u etkinleştir. Daha önce hazırlanmış kurulum paketin varsa doğrudan onu seçebilirsin.
 
-Flaş belleğe **Geo-Console-Hediye-Paketi-0.3.0.zip** dosyasını kopyalayabilirsin. Başka bilgisayarda dış paketi açıp içindeki kurulum ZIP'ini aynı menüden kurarlar. QGIS 4.x kurulu olmalı. Eklenti QGIS içinde çalışır; QGIS açıldıktan sonra **Ctrl+Space** veya araç çubuğu simgesiyle erişilir. İnternet, ek Python paketi veya senin kullanıcı klasörüne erişim gerektirmez.
+Kurulum ZIP'ini flaş bellekle başka bilgisayara taşıyabilir ve aynı menüden kurabilirsin. QGIS 4.x kurulu olmalı. Eklenti QGIS içinde çalışır; QGIS açıldıktan sonra **Ctrl+Space** veya araç çubuğu simgesiyle erişilir. İnternet, ek Python paketi veya senin kullanıcı klasörüne erişim gerektirmez.
 
 Dağıtılan paket kişisel proje ve profil ayarlarını içermez. Her alıcı, görünen yazıyı kendi QGIS profilinde değiştirebilir; favoriler ve kişiselleştirme o bilgisayarın profilinde tutulur.
 
@@ -52,4 +54,8 @@ Hedef **QGIS 4.x / Qt 6**. Doğrulanan ortam **Windows, QGIS 4.2.1, Qt 6.11, Pyt
 
 Sürüm numarasını QGIS **Yardım → Hakkında** bölümünde görebilirsin. Öğretmeninin sürümü bilinmiyorsa kurmadan önce burada kontrol et.
 
-Bu sürüm hızlı arama, favoriler, stil dosyaları ve görüntü aktarmayı kapsar. FX Console'un efekt override sistemi ve otomatik görüntü galerisi bu sürümde bulunmaz.
+Bu sürüm hızlı arama, favoriler, stil dosyaları ve görüntü aktarmayı kapsar.
+
+## Tasarım geçmişi
+
+Kısayolla açılan arama paleti fikrinin ilk tasarım ilhamı Video Copilot'un FX Console aracıdır. Geo Console, QGIS'e özgü işlevleri ve entegrasyonu olan bağımsız bir eklentidir; Video Copilot ile bağlantısı yoktur.

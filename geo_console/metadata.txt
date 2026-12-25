@@ -1,7 +1,7 @@
 [general]
 name=Geo Console
-description=FX Console mantığında hızlı araç, komut ve katman araması.
-about=Kısayolla açılan arama penceresi; Processing araçları, QGIS komutları, katmanlar, favoriler, stil dosyaları ve harita görüntüleri.
+description=QGIS için klavye odaklı araç, komut ve katman arama paleti.
+about=Processing araçlarını, QGIS komutlarını ve proje katmanlarını Türkçe veya İngilizce ara. Favoriler, QML stil yönetimi ve harita görüntüsü dışa aktarma ile CBS iş akışını sadeleştir.
 version=0.3.0
 qgisMinimumVersion=4.0
 qgisMaximumVersion=4.99
