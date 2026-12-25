@@ -92,3 +92,11 @@ Geo Console, **Python**, **PyQGIS** ve **Qt 6** ile geliştirilmiştir. Arama pa
 *Keyboard-first command palette for QGIS — search processing tools, commands and layers in Turkish or English.*
 
 </div>
+
+<div align="center">
+
+**Geliştirici:** [Oğulcan Özen](https://github.com/ogulcvn)
+
+Bu proje, Oğulcan Özen tarafından yapay zekâ (AI) desteğiyle geliştirilmiştir.
+
+</div>
