@@ -12,6 +12,12 @@ Türkçe ve İngilizce arama · Kişiselleştirilebilir temalar · Tam ve kompak
 
 <img src="geo-console-demo.gif" alt="Geo Console: iki dilli arama, dört tema, tam ve kompakt görünüm, favoriler, QML ve harita görüntüsü" width="100%">
 
+<p align="center">
+  <a href="geo-console-modern.png"><img src="geo-console-modern.png" alt="Modern tema - orijinal Geo Console ekran görüntüsü" width="32%"></a>
+  <a href="geo-console-toprak.png"><img src="geo-console-toprak.png" alt="Toprak tema - orijinal Geo Console ekran görüntüsü" width="32%"></a>
+  <a href="geo-console-neon.png"><img src="geo-console-neon.png" alt="Neon tema - orijinal Geo Console ekran görüntüsü" width="32%"></a>
+</p>
+
 </div>
 
 ## Geo Console nedir?
