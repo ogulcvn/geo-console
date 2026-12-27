@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 
 from qgis.PyQt import sip
 from qgis.PyQt.QtCore import QIODevice, QSaveFile
-from qgis.PyQt.QtGui import QAction, QIcon, QImageWriter, QKeySequence, QShortcut
+from qgis.PyQt.QtGui import QAction, QImageWriter, QKeySequence, QShortcut
 from qgis.PyQt.QtWidgets import QApplication, QFileDialog
 from qgis.gui import QgsGui
 from qgis.core import (
@@ -19,8 +19,9 @@ from qgis.core import (
 
 from .search import Entry, aliases_for
 from .bilingual import bilingual_keywords, bilingual_labels
+from .themes import DEFAULT_THEME, THEMES, get_theme, theme_icon, custom_theme
 
-VERSION = "0.3.0"
+VERSION = "4.5.0"
 DEFAULT_CAPTION = "QGIS için hızlı erişim"
 LABELS = {"processing": "Araç", "command": "Komut", "layer": "Katman", "snapshot": "Görüntü"}
 ACTION_ALIASES = {
@@ -161,6 +162,73 @@ class GeoConsolePlugin:
         self.recent = self._read_list("recent", 30)
 
     @property
+    def theme_id(self):
+        """Use the same profile-backed Qt settings store as existing preferences."""
+        value = self.settings.value("GeoConsole/theme_id", DEFAULT_THEME)
+        return "custom" if value == "custom" else get_theme(value).id
+
+    @property
+    def custom_base(self):
+        return get_theme(self.settings.value("GeoConsole/custom_base", DEFAULT_THEME)).id
+
+    @property
+    def custom_accent(self):
+        value = self.settings.value("GeoConsole/custom_accent", "#FFB52C")
+        try:
+            return custom_theme(self.custom_base, value).accent
+        except (ValueError, TypeError):
+            return "#FFB52C"
+
+    def resolved_theme(self, theme_id=None):
+        selected = self.theme_id if theme_id is None else theme_id
+        return custom_theme(self.custom_base, self.custom_accent) if selected == "custom" else get_theme(selected)
+
+    def set_custom_theme(self, base_id, accent):
+        variant = custom_theme(base_id, accent)
+        self.settings.setValue("GeoConsole/custom_base", base_id)
+        self.settings.setValue("GeoConsole/custom_accent", variant.accent)
+        self.settings.setValue("GeoConsole/custom_configured", True)
+        return self.set_theme("custom")
+
+    @property
+    def custom_configured(self):
+        return self.settings.value("GeoConsole/custom_configured", False, type=bool) or self.settings.contains("GeoConsole/custom_accent")
+
+    @property
+    def compact_position(self):
+        try:
+            value = json.loads(self.settings.value("GeoConsole/compact_position", "null"))
+            if isinstance(value, list) and len(value) == 2 and all(type(n) is int and abs(n) <= 100000 for n in value):
+                return tuple(value)
+        except (ValueError, TypeError):
+            pass
+        return None
+
+    def save_compact_position(self, x, y):
+        self.settings.setValue("GeoConsole/compact_position", json.dumps([int(x), int(y)]))
+        self.settings.sync()
+
+    @property
+    def compact_mode(self):
+        return self.settings.value("GeoConsole/compact_mode", False, type=bool)
+
+    def set_compact_mode(self, enabled):
+        self.settings.setValue("GeoConsole/compact_mode", bool(enabled))
+        self.settings.sync()
+
+    def set_theme(self, theme_id):
+        """Persist and apply immediately; caption Save/Cancel is independent."""
+        if not isinstance(theme_id, str) or theme_id not in (*THEMES, "custom"):
+            raise ValueError("Toprak, Neon, Modern veya Özel temalarından birini seç.")
+        self.settings.setValue("GeoConsole/theme_id", theme_id)
+        self.settings.sync()
+        if self.action is not None and not sip.isdeleted(self.action):
+            self.action.setIcon(theme_icon(self.resolved_theme(theme_id)))
+        if self.dialog is not None and not sip.isdeleted(self.dialog):
+            self.dialog.apply_theme(theme_id)
+        return theme_id
+
+    @property
     def caption(self):
         value = self.settings.value("GeoConsole/caption", DEFAULT_CAPTION)
         if not isinstance(value, str):
@@ -217,7 +285,7 @@ class GeoConsolePlugin:
         if self.action is not None:
             return
         window = self.iface.mainWindow()
-        self.action = QAction(QIcon(os.path.join(os.path.dirname(__file__), "icon.svg")), "Geo Console", window)
+        self.action = QAction(theme_icon(self.resolved_theme()), "Geo Console", window)
         self.action.setObjectName("GeoConsole.TogglePalette")
         self.action.setToolTip("Geo Console — hızlı araç ve katman araması")
         self.action.triggered.connect(self.toggle)

@@ -1,8 +1,8 @@
 # Geo Console — Kullanım ve teknik notlar
 
-Geo Console, QGIS araçlarını, komutlarını ve katmanlarını tek bir klavye odaklı arama paletinde birleştiren bağımsız bir QGIS eklentisidir. Sürüm **0.3.0**.
+QGIS araçlarını, komutlarını ve katmanlarını tek arama paletinde birleştiren bağımsız eklenti. Sürüm **4.5.0**.
 
-[Tanıtım ve proje ana sayfası](../README.md)
+[Proje sayfası ve tanıtım](../README.md)
 
 ## Kullanım
 
@@ -19,6 +19,19 @@ Geo Console, QGIS araçlarını, komutlarını ve katmanlarını tek bir klavye 
 ## Görünen yazıyı değiştir
 
 Başlığın altındaki **QGIS için hızlı erişim** yazısını değiştirmek için sağ üstteki **⚙** düğmesine bas. İstediğin isim veya notu yazıp **Kaydet**'i seç. Yazı mevcut QGIS profilinde saklanır; pencereyi veya QGIS'i kapatıp açınca aynı kalır. En fazla 80 karakter. **Varsayılanı getir** düğmesi veya boş metni kaydetmek varsayılan yazıyı geri getirir. **Vazgeç** mevcut yazıyı değiştirmez.
+
+## Temayı değiştir
+
+Sağ üstteki **⚙ → Tema** alanından dört seçenek arasında geçiş yapabilirsin:
+
+- **Toprak:** sıcak bronz / altın tonları, topoğrafya çizgileri ve sağ bilgi paneli.
+- **Neon:** gece laciverti, camgöbeği vurgular ve tek sütunlu düzen.
+- **Modern:** kömür grisi yüzeyler, amber vurgular ve sağ bilgi paneli. Varsayılan tema.
+- **Özel:** üç hazır temadan birini temel alıp vurgu rengini ayarla.
+
+Seçim anında uygulanır ve mevcut QGIS profilinin Qt ayarlarında kalıcı saklanır. Yeniden başlatmak gerekmez. Tema seçimi hemen kaydedilir; aynı penceredeki **Kaydet / Vazgeç** düğmeleri yalnız kişisel yazı içindir. Dar ekranda sağ bilgi paneli kapanarak arama sonuçlarına yer açar. Bu temalar yalnız Geo Console'un kendi pencerelerini değiştirir.
+
+Tema kodu **themes.py** dosyasındadır: renkler, fontlar, ölçüler, QSS ve katman simgesi tek yerde tanımlanır. Diğer arayüz kodu yalnız seçilen temanın değerlerini kullanır.
 
 Araçlar QGIS'in kendi Processing penceresinde açılır. Uyumluysa aktif katman birincil girişe otomatik atanır; parametreleri kontrol ettikten sonra **Çalıştır**'a basarsın. Diğer girişleri (örneğin kırpma katmanı) sen seçersin. **Yalnız seçili objeler** kutusu destekleyen araçlarda açılabilir. Bu seçenek açıkken seçim kaybolursa veya araç seçimi desteklemiyorsa işlem uyarıyla durur; tüm katman sessizce işlenmez.
 
@@ -40,9 +53,7 @@ QGIS **Ayarlar → Kısayolları yapılandır** bölümünde **Geo Console** ara
 
 ## Kurulum / kaldırma
 
-Kaynak depodan kurulum için `geo_console` klasörünü, ZIP arşivinin kökünde bu klasör olacak şekilde sıkıştır. ZIP'i açmadan QGIS **Eklentiler → Eklentileri Yönet ve Yükle → ZIP'ten yükle** bölümünden seç; ardından Geo Console'u etkinleştir. Daha önce hazırlanmış kurulum paketin varsa doğrudan onu seçebilirsin.
-
-Kurulum ZIP'ini flaş bellekle başka bilgisayara taşıyabilir ve aynı menüden kurabilirsin. QGIS 4.x kurulu olmalı. Eklenti QGIS içinde çalışır; QGIS açıldıktan sonra **Ctrl+Space** veya araç çubuğu simgesiyle erişilir. İnternet, ek Python paketi veya senin kullanıcı klasörüne erişim gerektirmez.
+**Kurulacak dosya: `Geo-Console-4.5.0.zip`.** [GitHub proje sayfasından](https://github.com/ogulcvn/geo-console) indir. ZIP'i açmadan QGIS **Eklentiler → Eklentileri Yönet ve Yükle → ZIP'ten yükle** bölümünden seç; ardından Geo Console'u etkinleştir. QGIS 4.x kurulu olmalı. Eklenti QGIS içinde çalışır; QGIS açıldıktan sonra **Ctrl+Space** veya araç çubuğu simgesiyle erişilir. İnternet, ek Python paketi veya senin kullanıcı klasörüne erişim gerektirmez.
 
 Dağıtılan paket kişisel proje ve profil ayarlarını içermez. Her alıcı, görünen yazıyı kendi QGIS profilinde değiştirebilir; favoriler ve kişiselleştirme o bilgisayarın profilinde tutulur.
 
@@ -56,6 +67,23 @@ Sürüm numarasını QGIS **Yardım → Hakkında** bölümünde görebilirsin. 
 
 Bu sürüm hızlı arama, favoriler, stil dosyaları ve görüntü aktarmayı kapsar.
 
-## Tasarım geçmişi
+## 4.3 yenilikleri
 
-Kısayolla açılan arama paleti fikrinin ilk tasarım ilhamı Video Copilot'un FX Console aracıdır. Geo Console, QGIS'e özgü işlevleri ve entegrasyonu olan bağımsız bir eklentidir; Video Copilot ile bağlantısı yoktur.
+Tema kartlarında görselin altında tema adı bulunur. **Özel** seçeneğinde Toprak, Neon veya Modern temel alınabilir; **Renk seç** ile vurgu rengi ayarlanır. Bu tercih ayrı kaydedilir ve hazır temaları değiştirmez.
+
+Başlıktaki **−** düğmesi kompakt şeride geçirir; **□** tam pencereye döndürür. Kompakt modda arama ve filtreler, seçili sonuç adı ve Aracı aç düğmesi görünür. **↑↓** sonuç değiştirir, **Enter** açar. Sonuçlar kompakt modda beşli ızgarada, tam modda listede görünür; son kompakt tercih QGIS profilinde saklanır.
+
+## Kompakt sonuç ızgarası
+
+Kompakt modda yazarken araç sonuçları beş sütunda ikon ve kısaltılmış adlarla görünür. Daha fazla sonuç için aşağı kaydırılır. Tam adı üzerine gelince görünür. Tıklayarak veya ↑↓ ile seçim yapıp Enter / Aracı aç kullanılır. Tam mod tek sütunlu listeyi korur.
+
+## 4.3.3 kompakt konum ve görünüm
+
+Kompakt pencerenin son konumu sürükleme sonrası ve kapanışta profile kaydedilir. Yeniden açılışta görünür ekran sınırları içinde geri yüklenir. Kompakt modda filtre menüsü gizlidir; arama tüm kategorilerde çalışır (#, >, @, * önekleri kullanılabilir). Sonuçlar beş sütunda, her kutuda ikon: kısa isim olacak şekilde tek satırdır. Fazla sonuç kaydırılır. Tam görünümün menüsü ve listesi korunur.
+
+Özel tema ilk kurulmamışken gri / yumuşatılmış, beyaz parıltılı soru işaretli kart gösterilir. Temel veya renk ayarlandığında kart kaydedilen özel paletin önizlemesine dönüşür.
+
+
+## Geliştirme notu
+
+Oğulcan Özen tarafından yapay zekâ (ChatGPT) desteğiyle geliştirilmiştir. Kısayolla açılan arama paletinin ilk tasarım ilhamı Video Copilot'un FX Console aracıdır; Geo Console, QGIS'e özgü bağımsız bir eklentidir ve Video Copilot ile bağlantısı yoktur.
