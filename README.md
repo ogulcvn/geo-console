@@ -1,102 +1,65 @@
 <div align="center">
 
-<img src="geo_console/icon.svg" width="72" alt="Geo Console logosu">
+# Geo Console 4.5.0
 
-# Geo Console
+**QGIS'te daha az tıklama, daha hızlı iş akışı.**
 
-### QGIS için klavye odaklı komut ve araç paleti
+Türkçe ve İngilizce arama · Kişiselleştirilebilir temalar · Tam ve kompakt görünüm
 
-**Daha az menü, daha akıcı CBS iş akışı.**
+**Final sürüm** · QGIS 4.x · MIT
 
-`QGIS 4.x` · `Python / Qt 6` · `Türkçe + English` · `v0.3.0`
+[Kurulum ZIP'ini indir](https://github.com/ogulcvn/geo-console/raw/refs/heads/main/Geo-Console-4.5.0.zip) · [Kurulum](#kurulum) · [Sürüm geçmişi](#sürüm-geçmişi)
 
-[Kurulum](#kurulum) · [Kullanım](#kullanım) · [Teknik dokümantasyon](geo_console/README.md)
-
-<img src="geo-console-demo.gif" width="100%" alt="Geo Console ile tampon ve buffer araması, favoriler, katmanlar, QML stilleri ve görüntü işlemleri">
-
-*QGIS 4.2.1 ortamında gerçek Geo Console arayüzü ve örnek proje katmanlarıyla hazırlanmış tanıtım.*
+<img src="geo-console-demo.gif" alt="Geo Console: iki dilli arama, dört tema, tam ve kompakt görünüm, favoriler, QML ve harita görüntüsü" width="100%">
 
 </div>
 
 ## Geo Console nedir?
 
-Geo Console, coğrafi bilgi sistemlerinde sık kullanılan işlem araçlarını, QGIS komutlarını ve proje katmanlarını tek bir arama penceresinde bir araya getiren bir QGIS eklentisidir. Menü hiyerarşisinde zaman kaybetmeden, klavyeyle arama yaparak ilgili araca veya katmana ulaşmayı amaçlar.
+QGIS araçlarını, komutlarını ve proje katmanlarını tek arama penceresinde buluşturan, klavye odaklı bir CBS eklentisidir. Menüleri tek tek dolaşmak yerine **Ctrl + Space** ile aradığını bul, seç ve çalıştır.
 
-QGIS'in mevcut işlem motorunu kullanır. Böylece araçları yeniden geliştirmek yerine, erişim biçimini sadeleştirir ve kullanıcıya kendi iş akışını kişiselleştirebileceği bir çalışma alanı sunar.
-
-## Öne çıkan özellikler
-
-| Özellik | Sağladığı kolaylık |
-| :--- | :--- |
-| **Hızlı erişim** | `Ctrl + Space` ile araç, komut ve katman aramasını aç. |
-| **Çift dilde arama** | `buffer` ya da `tampon`, `clip` ya da `kırp` yaz; QGIS arayüz dilini değiştirme. |
-| **Dinamik araç kataloğu** | Etkin Processing sağlayıcılarının araçlarını ve modellerini bul. |
-| **Katman bağlamı** | Uyumlu işlem araçlarında aktif katmanı giriş olarak öner; desteklenen işlemlerde seçili objelerle çalış. |
-| **Favoriler ve geçmiş** | Sık kullanılan işlemleri favorilere ekle; son açılanlara kolayca eriş. |
-| **Stil yönetimi** | Aktif katmanın `.qml` stilini kaydet veya bir stil dosyası yükle. |
-| **Harita görüntüsü** | Mevcut harita görünümünü PNG / JPEG olarak kaydet veya panoya kopyala. |
-| **Kişiselleştirme** | Pencerenin alt başlığını, boyutunu ve klavye kısayolunu kendi çalışma biçimine uyarla. |
-
-## Kullanım
-
-1. Bir QGIS projesi aç ve **Ctrl + Space** tuşlarına bas.
-2. Aradığın işlemi Türkçe veya İngilizce yaz. Örneğin `tampon`.
-3. Sonucu ok tuşlarıyla seç, **Enter** ile aç.
-4. Processing penceresinde parametreleri kontrol et ve işlemi çalıştır.
-
-| Kısayol | İşlev |
-| :--- | :--- |
-| `Ctrl + Space` | Paleti aç / kapat |
-| `↑ / ↓` · `Enter` | Sonuç seç / aç |
-| `Tab / Shift + Tab` | Kategori değiştir |
-| `Ctrl + D` | Favoriye ekle / çıkar |
-| `Esc` | Paleti kapat |
-| `#` · `>` · `@` · `*` | Araçlar · komutlar · katmanlar · favoriler |
-
-*Varsayılan açma kısayolu başka bir QGIS komutuna ayrılmışsa Geo Console uygun alternatif bir kısayol seçer.*
+- **İki dilli arama:** `tampon` veya `buffer` gibi Türkçe ve İngilizce sorgular.
+- **Dört tema:** Modern, Toprak, Neon ve kişiselleştirilebilir Özel.
+- **İki çalışma modu:** detaylı tam pencere ve beş sütunlu kompakt görünüm. Pencere konumları ayrı ayrı saklanır.
+- **Favoriler ve filtreler:** araç, komut, katman ve favorilere hızlı erişim.
+- **QML stilleri ve harita görüntüsü:** stilleri kaydet/yükle; harita görüntüsünü PNG veya JPEG olarak dışa aktar ya da panoya kopyala.
 
 ## Kurulum
 
-**Gereksinim:** QGIS **4.x** (Qt 6). Ayrı Python kurulumu veya ek Python paketi gerekmez.
+1. [**Geo-Console-4.5.0.zip**](https://github.com/ogulcvn/geo-console/raw/refs/heads/main/Geo-Console-4.5.0.zip) dosyasını indir.
+2. QGIS 4.x'i aç. **Eklentiler → Eklentileri Yönet ve Yükle → ZIP'ten yükle** bölümüne git.
+3. ZIP dosyasını çıkarmadan seç ve eklentiyi yükle. Geo Console'un etkin olduğundan emin ol.
+4. **Ctrl + Space** (veya eklenti simgesi) ile aç. Kısayol çakışıyorsa atanan alternatif, pencerenin sağ üstünde görünür.
 
-1. Bu deponun **Code → Download ZIP** seçeneğiyle kaynak kodunu indir ve arşivi aç.
-2. İçindeki `geo_console` klasörünü, arşivin kökünde bu klasör olacak şekilde yeni bir ZIP dosyasına sıkıştır.
-3. QGIS'te **Eklentiler → Eklentileri Yönet ve Yükle → ZIP'ten yükle** menüsünden oluşturduğun ZIP dosyasını seç.
-4. Eklentiyi etkinleştir, **Ctrl + Space** ile kullanmaya başla.
+<img src="geo-console-install.gif" alt="Dört adımda Geo Console kurulumu – şematik anlatım" width="100%">
 
-> Doğrulanan ortam: Windows, QGIS 4.2.1, Qt 6, Python 3.12. QGIS 3.x bu sürümün destek aralığı dışındadır. Diğer ortamlar ayrıca doğrulanmalıdır.
+## Sürüm geçmişi
 
-## Teknik yapı
+| Sürüm | Neler geldi? |
+| --- | --- |
+| 0.1.0 | İlk arama paleti; araç, komut, katman ve favori araması, QML ve harita görüntüsü. |
+| 0.2.0 | İyileştirilen arayüz, simgeler, yazım hatası toleransı, arama ve dışa aktarma güvenilirliği. |
+| 0.3.0 | Türkçe/İngilizce eşleştirme, değiştirilebilir alt başlık ve ZIP dağıtımı. |
+| 0.4.0 | Baştan geliştirilen tema sistemi, hazır temalar, katman bilgi paneli ve uyarlanabilir pencere. |
+| 4.3.0 | Modern, Toprak ve Neon; bağımsız Özel tema; tam/kompakt mod ve kalıcı tercihler. |
+| 4.3.1 | Beş sütunlu kompakt sonuç düzeni, kısa adlar ve klavye navigasyonu. |
+| 4.3.2 | İnce kompakt pencere, konum kaydı, ekran sınırları ve özel tema önizlemesi. |
+| 4.3.3 | Tam/kompakt konum ayrımı, hızlı yeniden açma, çoklu monitör sınırları ve kalıcı özel tema düzeltmeleri. |
+| **4.5.0 Final** | Doğrulanan 4.3.3 tabanı son sürüm olarak paketlendi; güncel dokümantasyon ve tanıtım. |
 
-Geo Console, **Python**, **PyQGIS** ve **Qt 6** ile geliştirilmiştir. Arama paleti QGIS'in kendi Processing araçlarını, menü eylemlerini ve proje katmanlarını dinamik olarak okur. Favoriler, geçmiş ve kişiselleştirme bilgileri kullanıcının yerel QGIS profilinde tutulur.
+[Ayrıntılı değişiklik günlüğü](geo_console/CHANGELOG.md) · [Kullanım ve teknik notlar](geo_console/README.md)
 
-| Modül | Görev |
-| :--- | :--- |
-| `plugin.py` | QGIS entegrasyonu, araç çağrıları, katman ve dosya işlemleri |
-| `palette.py` | Komut paleti, klavye etkileşimi, kullanıcı arayüzü |
-| `search.py` | Arama, sıralama ve yazım toleransı |
-| `bilingual.py` | Türkçe / İngilizce araç ve komut eşleştirmesi |
+## Geliştirme süreci
 
-## Dokümantasyon
+12 Ekim – 27 Aralık 2026. İlk fikirden iki dilli aramaya, yeni temalardan kompakt moda ve son testlere. Aşağıdaki 10 saniyelik animasyon gerçek geliştirme sohbetindeki istemleri özetler ve uygulamanın gerçek ekran görüntülerini kullanır. Sonradan hazırlanmış bir süreç canlandırmasıdır; orijinal sohbet kaydı değildir.
 
-- [Ayrıntılı kullanım ve teknik notlar](geo_console/README.md)
-- [Sürüm geçmişi](geo_console/CHANGELOG.md)
-- [MIT Lisansı](geo_console/LICENSE.txt)
+<img src="geo-console-development.gif" alt="Geo Console'un dört aşamalı, gerçek geliştirme sohbetine dayalı süreç özeti" width="100%">
 
 ---
 
-<div align="center">
-
-**Geo Console** · Coğrafi bilgi sistemleri için pratik araç erişimi.
-
-*Keyboard-first command palette for QGIS — search processing tools, commands and layers in Turkish or English.*
-
-</div>
-
-<div align="center">
-
 **Geliştirici:** [Oğulcan Özen](https://github.com/ogulcvn)
 
-Bu proje, Oğulcan Özen tarafından yapay zekâ (AI) desteğiyle geliştirilmiştir.
+Bu proje Oğulcan Özen tarafından ChatGPT (yapay zekâ) desteğiyle geliştirilmiştir.
 
-</div>
+QGIS'e özgü bağımsız bir projedir. [MIT Lisansı](geo_console/LICENSE.txt).
+
